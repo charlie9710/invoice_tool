@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Facturas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📄 Generador de Facturas</h1>
+        <p class="subtitle">Crea facturas profesionales en segundos</p>
+        
+        <form method="POST" action="/">
+            <div class="section">
+                <h2>Tu Información</h2>
+                <div class="form-group">
+                    <label for="your_name">Tu Nombre/Empresa:</label>
+                    <input type="text" id="your_name" name="your_name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="your_email">Tu Email:</label>
+                    <input type="email" id="your_email" name="your_email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="your_address">Tu Dirección:</label>
+                    <textarea id="your_address" name="your_address" rows="2"></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Información del Cliente</h2>
+                <div class="form-group">
+                    <label for="client_name">Nombre del Cliente:</label>
+                    <input type="text" id="client_name" name="client_name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="client_email">Email del Cliente:</label>
+                    <input type="email" id="client_email" name="client_email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="client_address">Dirección del Cliente:</label>
+                    <textarea id="client_address" name="client_address" rows="2"></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Detalles de la Factura</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="invoice_number">Número de Factura:</label>
+                        <input type="text" id="invoice_number" name="invoice_number" value="INV-001" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="invoice_date">Fecha:</label>
+                        <input type="date" id="invoice_date" name="invoice_date" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Descripción del Servicio/Producto:</label>
+                    <textarea id="description" name="description" rows="4" required placeholder="Ej: Diseño de logo corporativo"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quantity">Cantidad:</label>
+                        <input type="number" id="quantity" name="quantity" value="1" min="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="price">Precio Unitario ($):</label>
+                        <input type="number" id="price" name="price" step="0.01" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Notas Adicionales (opcional):</label>
+                    <textarea id="notes" name="notes" rows="2" placeholder="Términos de pago, agradecimientos, etc."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-generate">Generar Factura PDF</button>
+        </form>
+    </div>
+
+    <script>
+        // Set today's date by default
+        document.getElementById('invoice_date').valueAsDate = new Date();
+    </script>
+</body>
+</html>

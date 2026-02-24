@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            padding: 40px;
+        }
+        
+        .invoice-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2563eb;
+        }
+        
+        .header h1 {
+            color: #2563eb;
+            font-size: 36px;
+            font-weight: 700;
+        }
+        
+        .invoice-details {
+            text-align: right;
+        }
+        
+        .invoice-details p {
+            margin: 5px 0;
+        }
+        
+        .invoice-number {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2563eb;
+        }
+        
+        .parties {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            gap: 40px;
+        }
+        
+        .party {
+            flex: 1;
+        }
+        
+        .party h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .party-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+        
+        .party-details {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        .items-table thead {
+            background-color: #f3f4f6;
+        }
+        
+        .items-table th {
+            padding: 12px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .items-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .items-table .text-right {
+            text-align: right;
+        }
+        
+        .total-section {
+            margin-left: auto;
+            width: 300px;
+            margin-top: 20px;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 16px;
+        }
+        
+        .total-row.final {
+            border-top: 2px solid #2563eb;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        
+        .notes {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f9fafb;
+            border-left: 4px solid #2563eb;
+        }
+        
+        .notes h4 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .notes p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <div class="header">
+            <div>
+                <h1>FACTURA</h1>
+            </div>
+            <div class="invoice-details">
+                <p class="invoice-number">{{ data.invoice_number }}</p>
+                <p>Fecha: {{ data.invoice_date }}</p>
+            </div>
+        </div>
+        
+        <div class="parties">
+            <div class="party">
+                <h3>De:</h3>
+                <div class="party-name">{{ data.your_name }}</div>
+                <div class="party-details">
+                    {% if data.your_email %}
+                    <p>{{ data.your_email }}</p>
+                    {% endif %}
+                    {% if data.your_address %}
+                    <p>{{ data.your_address }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="party">
+                <h3>Para:</h3>
+                <div class="party-name">{{ data.client_name }}</div>
+                <div class="party-details">
+                    {% if data.client_email %}
+                    <p>{{ data.client_email }}</p>
+                    {% endif %}
+                    {% if data.client_address %}
+                    <p>{{ data.client_address }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th class="text-right">Cantidad</th>
+                    <th class="text-right">Precio Unit.</th>
+                    <th class="text-right">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ data.description }}</td>
+                    <td class="text-right">{{ data.quantity }}</td>
+                    <td class="text-right">${{ "%.2f"|format(data.price|float) }}</td>
+                    <td class="text-right">${{ "%.2f"|format((data.quantity|float) * (data.price|float)) }}</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="total-section">
+            <div class="total-row">
+                <span>Subtotal:</span>
+                <span>${{ "%.2f"|format((data.quantity|float) * (data.price|float)) }}</span>
+            </div>
+            <div class="total-row final">
+                <span>TOTAL:</span>
+                <span>${{ "%.2f"|format((data.quantity|float) * (data.price|float)) }}</span>
+            </div>
+        </div>
+        
+        {% if data.notes %}
+        <div class="notes">
+            <h4>Notas</h4>
+            <p>{{ data.notes }}</p>
+        </div>
+        {% endif %}
+        
+        <div class="footer">
+            <p>Gracias por tu negocio</p>
+        </div>
+    </div>
+</body>
+</html>
